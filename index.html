@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>austinshop Payment</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Prompt', sans-serif; background: linear-gradient(135deg, #fff9fb 0%, #fcecf2 100%); min-height: 100vh; }
+        @keyframes float-up-down { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-15px) rotate(10deg); } }
+        @keyframes float-left-right { 0%, 100% { transform: translateX(0px) rotate(0deg); } 50% { transform: translateX(15px) rotate(-10deg); } }
+        @keyframes pulse-soft { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+        @keyframes spin-slow { 100% { transform: rotate(360deg); } }
+        @keyframes dash-animation { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
+        .animate-dash { animation: dash-animation 1s linear infinite; }
+        .anim-float-1 { animation: float-up-down 4s ease-in-out infinite; }
+        .anim-float-2 { animation: float-up-down 5s ease-in-out infinite 1.5s; }
+        .anim-float-3 { animation: float-left-right 6s ease-in-out infinite; }
+        .anim-float-4 { animation: float-left-right 4.5s ease-in-out infinite 2s; }
+        .anim-pulse { animation: pulse-soft 3s ease-in-out infinite; }
+        .anim-spin { animation: spin-slow 8s linear infinite; }
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 1); box-shadow: 0 20px 50px -10px rgba(244, 114, 182, 0.15); }
+        .virtual-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .virtual-card:hover { transform: translateY(-4px); }
+        ::-webkit-scrollbar { width: 0px; }
+    </style>
+    
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brown: { 300: '#d4b49e', 400: '#bc9680', 500: '#8b5e3c', 600: '#5c3d26' }, pink: { 100: '#ffe0ec', 200: '#ffc2d9', 300: '#ffa3c6', 400: '#ff85b3', 500: '#ff66a0' } } } } }
+    </script>
+</head>
+<body class="flex flex-col items-center py-6 px-4 text-brown-600 relative overflow-x-hidden">
+
+    <!-- Background SVGs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <svg class="absolute top-[5%] left-[10%] w-8 h-8 text-pink-300 anim-float-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <svg class="absolute top-[10%] right-[8%] w-10 h-10 text-pink-200 anim-float-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+
+    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-brown-500/95 backdrop-blur-sm text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300 opacity-0 translate-y-4 z-50 flex items-center gap-2 text-sm border border-brown-400">คัดลอกเลขบัญชีแล้ว</div>
+
+    <div class="max-w-[420px] w-full relative z-10 space-y-5 pb-10">
+        
+        <!-- Header -->
+        <div class="text-center pt-2 pb-2">
+            <h1 class="text-2xl font-bold text-pink-500 flex items-center justify-center gap-2">Austinshop</h1>
+            <p class="text-sm font-medium text-brown-400 mt-1">วิธีเข้าใช้งานเน็ตฟลิกซ์</p>
+        </div>
+
+        <!-- Glass Card -->
+        <div class="glass-card rounded-[40px] p-3 relative z-10">
+            <div class="relative p-2 rounded-[36px] z-10">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="34" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="12 12" class="animate-dash" /></svg>
+                <div class="rounded-[28px] overflow-hidden shadow-sm border-[4px] border-white">
+                    <img src="https://i.postimg.cc/W1bYJ9YN/mi-m-ch-x-139-20260708030953.png" alt="Banner" class="w-full h-auto object-cover">
+                </div>
+            </div>
+
+            <div class="p-4 pt-6 space-y-4">
+                <p class="text-center font-bold text-brown-600">รบกวนอ่านก่อนน้า</p>
+
+                <!-- 1. กล่องสำคัญ -->
+                <div class="relative bg-gradient-to-br from-pink-100 to-pink-50 rounded-[20px] p-4 border-2 border-dashed border-pink-300">
+                    <svg class="absolute -right-3 -bottom-3 w-14 h-14 text-pink-200/60" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <div class="flex items-start gap-3">
+                        <div class="bg-pink-400 p-1.5 rounded-full text-white animate-bounce"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+                        <div class="text-[13px] text-brown-600">
+                            <span class="bg-pink-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">สำคัญ</span><br>
+                            • ก่อนเข้าสู่ระบบลูกค้าต้องลบแอพและรอ 15-30 นาทีก่อนเข้าใช้งาน ตามกฎร้านก่อนน้า<br>
+                            <span class="text-[10px] text-brown-400">ไม่ทำตามไม่รับเคลมทุกกรณี</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. กล่องขั้นตอน -->
+                <div class="relative bg-gradient-to-br from-brown-500 to-brown-600 rounded-[20px] p-4 text-white border border-brown-400">
+                    <svg class="absolute -right-3 -top-3 w-12 h-12 text-white/10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    <div class="flex items-start gap-3">
+                        <div class="bg-white/20 p-1.5 rounded-full text-white animate-pulse"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg></div>
+                        <div class="text-[13px]">
+                            <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">ขั้นตอนการเข้าระบบ</span><br>
+                            1. ใส่เมลและกดดำเนินการต่อ<br>
+                            2. กดขอความช่วยเหลือ และกดใช้รหัสผ่านแทน<br>
+                            3. ใส่รหัสแล้วเข้าสู่ระบบ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. กล่องแจ้งเตือน -->
+                <div class="bg-pink-50/90 border border-pink-100 rounded-[20px] p-4 text-[13px] text-brown-600">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-pink-200 p-1.5 rounded-full text-pink-500"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                        <div>
+                            <span class="font-bold text-pink-500">สำคัญ</span><br>
+                            • ไม่มี otp 4 หลักเข้าเมล อ่านในป้ายด้านบน<br>
+                            • ยกเลิกไม่คืนเงินทุกกรณี<br>
+                            • เข้าแล้วแคปจอส่งแอดมินด้วยน้า<br>
+                            <span class="font-bold block mt-2">กรุณาทำตามกฎร้านอย่างเคร่งครัด</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <a href="https://lin.ee/ZxYC2Mu" class="text-sm font-bold text-pink-500 hover:underline">Line : @austinshop</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
